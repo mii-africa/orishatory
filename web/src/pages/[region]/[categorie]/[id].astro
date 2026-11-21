@@ -65,6 +65,12 @@ const dossiers = await getDossiersForEntity(entity.id);
 const illustration = getIllustration(region, entity.id);
 const illustrationLarge = illustration && (await getImage({ src: illustration, width: 1088, format: "webp" }));
 
+// Image de partage (réseaux sociaux) : l'illustration de la fiche en 1200×630 (voir pages/og/).
+// Sans illustration, la mise en page garde l'image par défaut.
+const OG_WIDTH = 1200;
+const OG_HEIGHT = 630;
+const ogImage = illustration ? `/og/${region}/${entity.id}.jpg` : undefined;
+
 const breadcrumb = [
   { label: "Accueil", href: "/" },
   { label: REGION_LABELS[region], href: `/${region}/` },
@@ -88,6 +94,10 @@ const entityJsonLd = {
   title={`${entity.nom} — ${CATEGORY_LABELS_SINGULAR[categorie]}`}
   description={entity.resume}
   type="article"
+  image={ogImage}
+  imageAlt={illustration ? `Illustration de ${entity.nom}` : undefined}
+  imageWidth={ogImage ? OG_WIDTH : undefined}
+  imageHeight={ogImage ? OG_HEIGHT : undefined}
   breadcrumb={breadcrumb}
   jsonLd={entityJsonLd}
 >
